@@ -1,5 +1,7 @@
 Welcome to the LibNeuralNetwork wiki!
 
+LibNeuralNetwork is a C++ library containing a collection of algorithms you can use to train Neural Networks. It offers a couple of Neural Networks both supervised as unsupervised.
+
 # Supervised Neural Networks
 ## Feedforward Neural Network
 ### Backgrounds
