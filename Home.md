@@ -11,5 +11,8 @@ The library also contains two different functions to update the weights of the B
 Lastly LibNeuralNetwork also provides the possibility to define a torodial grid where opposite edges are connected.
 
 # Supervised Neural Networks
-* Simple Recurrent Neural Network
-* Feedforward Neural Network (
+## Feedforward Neural Network
+Feedforward Neural Networks are historically very important types of Neural Networks. LibNeuralNetwork allows you to define a Multilayer Perceptron and train it using the delta rule. 
+
+## Simple Recurrent Neural Network
+
