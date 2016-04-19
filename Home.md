@@ -12,7 +12,7 @@ Lastly LibNeuralNetwork also provides the possibility to define a torodial grid 
 
 # Supervised Neural Networks
 ## Feedforward Neural Network
-Feedforward Neural Networks are historically very important types of Neural Networks. LibNeuralNetwork allows you to define a Multilayer Perceptron and train it using the delta rule. 
+Feedforward Neural Networks are historically very important types of Neural Networks and come in several forms like for example Single Layer and Mulilayer Perceptrons. LibNeuralNetwork allows you to define a Multilayer Perceptron Network and train it using the delta rule. 
 
 ## Simple Recurrent Neural Network
 
