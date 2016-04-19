@@ -121,7 +121,7 @@ Next train you FFNN
 
 Finally test your FFNN
 
-//test a bpn on the static XOR problem and write result to file.
+    //test a bpn on the static XOR problem and write result to file.
 	double tstBpn(BackpropNetwork& bpn, const string& tstfile, const string& logfile) {
 	  ifstream is(tstfile.c_str());
 
