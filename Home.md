@@ -21,4 +21,48 @@ Feedforward Neural Networks (FFNN) are historically very important types of Neur
 ## Recurrent Neural Network
 ### Backgrounds
 Recurrent Neural Networks (RNN's) are a special type of FFNN and are pretty neat things as they can be thought of as having a memory which makes them very suitable for time series analysis. Similar to a FFNN the network is trained using Backpropagation but a RNN has a special hidden layer that contains the input to the network at t-1. In this way the network is able to correlate inputs to the network over time.
-### Examples
+### Example
+A classical problem in the Neural Network literature is the XOR problem. For this example we will train the network to solve this problem. First construct a training set by creating an asci text file containing an xor pattern as follows: 
+
+1 0 1 1 1 0 1 1 0 0 0 0 1 1 0 0 1 1 0 1 1 1 0 1 0 0 0 0 0 0 1 0 
+
+Next run the file through the network
+
+        //test a srn on a pattern sequence and write the results to a file.
+	double tstSrn(RecurrentNetwork& srn, const string& tstfile, const string& logfile) {
+	  ifstream is(tstfile.c_str());
+	  
+	  if (!is.good()) {
+	    cout << "Unable to locate tstfile" << endl;
+	    return -1;
+	  }
+	  
+	  ofstream os(logfile.c_str()); 
+	  
+	  Vector<double> pat(1);
+	  Vector<double> tar(1);
+
+	  double error = 0, tot_error = 0;
+	  double cnt = 0;
+
+	  is >> pat >> tar;
+	  while (!is.eof()) {      
+	    srn.setPattern(pat,tar);
+	    //prop pattern forward through the network.
+	    srn.propForward();
+	    //prop the error gradient back through the network.
+	    srn.propBackward(error);
+	    tot_error += error;
+	    //write to file
+	    os << cnt++ << " " 
+	       << pat << " " 
+	       << tar << " " 
+	       << error << " " 
+	       << srn.output() << endl;
+	    pat = tar;
+	    is >> tar;
+	  }
+	  is.close();
+	  os.close();
+	  return tot_error/cnt;
+	}
