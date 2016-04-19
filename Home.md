@@ -121,14 +121,16 @@ Next train you FFNN
 
 Finally test your FFNN
 
-//test a bpn on the static XOR problem and do not write result to file.
-	  double tstBpn(BackpropNetwork& bpn, const string& tstfile) {
+//test a bpn on the static XOR problem and write result to file.
+	double tstBpn(BackpropNetwork& bpn, const string& tstfile, const string& logfile) {
 	  ifstream is(tstfile.c_str());
 
 	  if (!is.good()) {
 	    cout << "Unable to locate tstfile" << endl;
 	    return -1;
 	  }
+
+	  ofstream os(logfile.c_str()); 
 
 	  Vector<double> pat(2);
 	  Vector<double> tar(1);
@@ -144,12 +146,18 @@ Finally test your FFNN
 	      //prop the error gradient back through the network.
 	      bpn.propBackward(error);
 	      tot_error += error;
-	      cnt++;
+	      //write to file.
+	      os << cnt++ << " " 
+		 << pat << " " 
+		 << tar << " " 
+		 << error << " " 
+		 << bpn.readOut() << endl;
 	  }
+
 	  is.close();
+	  os.close();
 	  return tot_error/cnt;
 	}
-
 
 ## Recurrent Neural Network
 ### Backgrounds
