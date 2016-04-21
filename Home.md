@@ -5,7 +5,7 @@ LibNeuralNetwork is a C++ library containing a collection of algorithms you can 
 # Supervised Neural Networks
 ## Feedforward Neural Network
 ### Backgrounds
-Feedforward Neural Networks (FFNN) are historically very important types of Neural Networks and come in several forms like for example Single Layer and Mulilayer Perceptrons. LibNeuralNetwork allows you to define a Multilayer Perceptron Network and train it through backpropagation of error (you can also define a Single Layer Perceptron Network but this will not allow you to learn non-linear functions...). 
+Feedforward Neural Networks (FFNN) are historically very important types of Neural Networks and come in several forms like for example Single Layer and Mulilayer Perceptrons. LibNeuralNetwork allows you to define a Multilayer Perceptron Network and train it through backpropagation of error (you can also define a Single Layer Perceptron Network but this will not allow you to learn cool non-linear functions...). 
 ### Example
 A classical problem in the Neural Network literature is the XOR problem. For this example we will train the network to solve this problem. First construct a training set by creating an asci text file containing a static xor pattern as follows: 
 
